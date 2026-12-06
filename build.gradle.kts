@@ -440,7 +440,9 @@ tasks.startShadowScripts {
                 .readLines().joinToString(separator = "\r\n") { line ->
                     when {
                         line.contains("java.exe") -> line.replace("java.exe", "javaw.exe")
-                        line.startsWith("\"%JAVA_EXE%\"") -> "start \"\" /b $line"
+                        // The launch line may be prefixed, e.g. with `endlocal & `.
+                        line.contains("\"%JAVA_EXE%\" %DEFAULT_JVM_OPTS%") ->
+                            line.replace("\"%JAVA_EXE%\" %DEFAULT_JVM_OPTS%", "start \"\" /b \"%JAVA_EXE%\" %DEFAULT_JVM_OPTS%")
                         else -> line
                     }
                 }.toByteArray()
@@ -663,13 +665,19 @@ enableNativeAccess()
 
 // FlatLaF loads native libraries for extra functionality.
 fun enableNativeAccess() {
-    // Configure manifest to fix runShadow and noJRE distribution
+    // Configure manifest to fix running the shadow JAR directly with `java -jar`
     tasks.shadowJar {
         manifest {
             attributes(
                 "Enable-Native-Access" to "ALL-UNNAMED"
             )
         }
+    }
+
+    // Fix run, runShadow, and start scripts of the noJRE distribution. Start scripts launch the app with `-classpath`,
+    // so the manifest attribute doesn't apply.
+    application {
+        applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
     }
 
     // Fix jpackage-produced distributions
@@ -681,8 +689,8 @@ fun enableNativeAccess() {
 
     fun isIdeaInjectedRunTask(taskName: String) = taskName.endsWith(".main()")
 
-    // Fix tasks that run application
-    tasks.withType<JavaExec>().named { it == ApplicationPlugin.TASK_RUN_NAME || isIdeaInjectedRunTask(it) }
+    // Fix tasks that IDEA injects to run the application
+    tasks.withType<JavaExec>().named { isIdeaInjectedRunTask(it) }
         .configureEach {
             jvmArgs("--enable-native-access=ALL-UNNAMED")
         }

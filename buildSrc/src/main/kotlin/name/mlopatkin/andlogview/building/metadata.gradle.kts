@@ -50,8 +50,44 @@ val generateBuildMetadata by tasks.registering(GenerateBuildMetadata::class) {
     into = layout.buildDirectory.dir("generated/sources/metadata/java/main")
 }
 
+/**
+ * Generates a placeholder `package-info.java` without annotations. Javac produces no class file for it, but the compile
+ * task still runs and creates the classes directory of the source set.
+ */
+@CacheableTask
+abstract class GeneratePlaceholderSource : DefaultTask() {
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val packageName = packageName.get()
+        val outputDir = outputDirectory.get().asFile
+        outputDir.deleteRecursively()
+        val packageDir = outputDir.resolve(packageName.replace('.', '/'))
+        packageDir.mkdirs()
+        packageDir.resolve("package-info.java").writeText(
+            """
+            |// Generated placeholder, see metadata.gradle.kts.
+            |package $packageName;
+            |""".trimMargin()
+        )
+    }
+}
+
+// The metadata source set has only resources, so its classes directory is never created. A non-existing directory on
+// the classpath breaks Shadow's minimization, so we add a placeholder source to have the directory created.
+val generateMetadataPlaceholderSource = tasks.register<GeneratePlaceholderSource>("generateMetadataPlaceholderSource") {
+    packageName = metadataExtension.packageName
+    outputDirectory = layout.buildDirectory.dir("generated/sources/metadataPlaceholder/java/main")
+}
+
 val metadata by sourceSets.creating {
     java {
+        srcDir(generateMetadataPlaceholderSource)
         resources.srcDir(generateBuildMetadata)
     }
 }
