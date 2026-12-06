@@ -11,7 +11,7 @@ jobs:
     env:
       PYTHON_BINARY: python3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run lint checks
         run: bash tools/git-hooks/lint/lint-all.sh
       - name: Setup Gradle
@@ -29,6 +29,6 @@ jobs:
   prevent-fixup-commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Prevent fixup commits
         uses: 13rac1/block-fixup-merge-action@bd5504fb9ca0253e109d98eb86b7debc01970cdc # v2.0.0
