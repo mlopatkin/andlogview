@@ -58,6 +58,6 @@ test-wiremock = "com.github.tomakehurst:wiremock-jre8:2.35.0"
 
 [plugins]
 # JMH plugin allows building and running JMH benchmarks
-jmh = "me.champeau.jmh:0.7.3"
+jmh = "me.champeau.jmh:0.7.4"
 # Shadow plugin provides means to prepare a single-JAR distribution of the tool
 shadow = "com.gradleup.shadow:8.3.8"
