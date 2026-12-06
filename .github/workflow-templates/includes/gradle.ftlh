@@ -8,4 +8,7 @@
             [=tasks]
 </#macro>
 <#macro setupGradle>name: Setup Gradle
-        uses: gradle/actions/setup-gradle@[=SETUP_GRADLE_ACTION_VERSION]</#macro>
+        uses: gradle/actions/setup-gradle@[=SETUP_GRADLE_ACTION_VERSION]
+        with:
+          # The default "enhanced" caching is a proprietary component, use the open-source one.
+          cache-provider: basic</#macro>
