@@ -152,8 +152,8 @@ tasks.withType<JavaCompile>().configureEach {
                 annotatedPackages = listOf("name.mlopatkin")
                 checkContracts = true
                 handleTestAssertionLibraries = true
-                isAssertsEnabled = true
-                isJSpecifyMode = true
+                assertsEnabled = true
+                jspecifyMode = true
 
                 excludedClassAnnotations = listOf(
                     "javax.annotation.Generated",
