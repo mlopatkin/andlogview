@@ -7,7 +7,7 @@ on:
 jobs:
   run-precommit-tests:
     runs-on: ubuntu-latest
-    container: ghcr.io/mlopatkin/andlogview-build-environment@sha256:902e19e084dffe8d4773f42fae44c7910674b2ed504bc077f1ca0ef08064f4a2
+    container: ghcr.io/mlopatkin/andlogview-build-environment@sha256:a2db5f95b229abecf978314a7cd4a44df6ac997210b0834b5a6122b27825ce40
     env:
       PYTHON_BINARY: python3
     steps:
