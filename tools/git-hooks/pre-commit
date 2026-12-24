@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# Runs every executable script in the pre-commit.d directory next to this hook, in alphabetical order.
+# All of them run even if some fail, and then the whole hook fails.
+
+set -u
+
+# Where this directory is in the repository, for the scripts to find their tools. install.py rewrites
+# this line in the installed copy.
+HOOKS_SOURCE_DIR=git-hooks
+export HOOKS_SOURCE_DIR
+
+hooks_d=$(dirname -- "$0")/pre-commit.d
+status=0
+
+# The shell expands globs in sorted order. Without any match the pattern stays as is, and -f rejects it.
+for script in "$hooks_d"/*; do
+    if [ ! -f "$script" ] || [ ! -x "$script" ]; then
+        continue
+    fi
+    if ! "$script" "$@"; then
+        echo "pre-commit: $script failed" >&2
+        status=1
+    fi
+done
+
+exit "$status"

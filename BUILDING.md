@@ -20,11 +20,10 @@ side effects for existing checkouts):
 ```
 git config --global core.autocrlf false
 ```
-It is possible to configure it only for this repository later after checkout.
-
-To get sources run `git clone` with `--recursive` to retrieve submodules:
+It is also possible to configure it only for this repository when cloning, or later after checkout.
+To clone with conversions disabled, run `git clone` with `-c core.autocrlf=false`:
 ```
-git clone --recursive https://github.com/mlopatkin/andlogview.git
+git clone -c core.autocrlf=false https://github.com/mlopatkin/andlogview.git
 ```
 
 If you decided to disable line ending translation only for this repo then run following command inside repo:
@@ -36,18 +35,26 @@ git ls-files -z | xargs -0 rm -f
 git checkout -f .
 ```
 
-Another useful thing is the option to ignore some mechanical commits (reformats) from `git blame`. To do this you need a
-recent version of Git and specify file with a list of ignored revisions:
-```
+Another useful thing is the option to ignore some mechanical commits (reformats) from `git blame`.
+Modern Git picks up the file with the list of ignored revs automatically.
+If you're using non-default configuration, you can specify it explicitly:
+
+```sh
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
+
 
 ## Set up hooks
 
 There is a linting pre-commit hook that can be installed for convenience. It checks that files are well-formed before
 commit (the same check also runs in pull-requests): proper line endings are used, there are no trailing whitespaces,
-each line ends with line ending symbol, there are no tab symbols. To install the hook copy `tools/hooks/pre-commit` to
-`.git/hooks/` directory. Make sure that the copy is marked executable.
+each line ends with line ending symbol, there are no tab symbols. Run
+
+```sh
+python3 tools/git-hooks/install.py
+```
+
+to install/update the hooks. It will check itself for up-to-dateness.
 
 ## Building with Gradle
 ### Setting up the JDK

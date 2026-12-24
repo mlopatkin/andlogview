@@ -14,3 +14,4 @@ logview.properties
 !.github
 !test_resources/*.log
 !.gitignore
+!.project-scaffold

@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@[=CHECKOUT_ACTION_VERSION]
       - name: Run lint checks
-        run: bash tools/hooks/lint-all.sh
+        run: bash tools/git-hooks/lint/lint-all.sh
       - <@gradle.setupGradle />
       - name: Run unit tests
         <@gradle.runGradle "--continue check shadowDistZip"/>

@@ -1,0 +1,41 @@
+{
+  "tools_dir": "tools",
+  "files": {
+    "git-hooks/.gitignore": {
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+      "executable": false
+    },
+    "git-hooks/git.py": {
+      "sha256": "fcbd96895b1dcb7d2ec96dfe98e778021dbe9dec482ece01e8267368c19db1b3",
+      "executable": false
+    },
+    "git-hooks/install.py": {
+      "sha256": "863aa3f5421ebea92911462c161e764b384c425a7ec4bf00d53da69eee9f7be3",
+      "executable": true
+    },
+    "git-hooks/lint/lint-all.sh": {
+      "sha256": "b977895dec4f52d76857603194ac04825be1ffa794d96ba254d106be4f0b40a8",
+      "executable": true
+    },
+    "git-hooks/lint/lint.py": {
+      "sha256": "0ea7453f040ff461af2492e948dd703467a2f5804346ea3ef5f1737e1446d602",
+      "executable": true
+    },
+    "git-hooks/pre-commit": {
+      "sha256": "59ec57a78e5bf02dd4a6d45eb909f1809790150c5a91965503ed53c0ea4d5f02",
+      "executable": true
+    },
+    "git-hooks/pre-commit.d/00-configuration.sh": {
+      "sha256": "4f35671d6d3a840788856458b062d64c4007260d016e50ac9874dcc7529ba2b3",
+      "executable": true
+    },
+    "git-hooks/pre-commit.d/01-lint.sh": {
+      "sha256": "6cba2e80a4842edf3623c455377a9b8260878ad54944e7c4f76fc7755e70b828",
+      "executable": true
+    },
+    "git-hooks/stamp.py": {
+      "sha256": "b2cd4fffbf1b49f0cedaf3be1465b2fe1445ff9c40293b78e37f77333252ce20",
+      "executable": false
+    }
+  }
+}
