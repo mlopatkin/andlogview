@@ -31,7 +31,7 @@ plugins {
 
     id("name.mlopatkin.andlogview.building.build-environment")
     id("name.mlopatkin.andlogview.building.java-conventions")
-    id("name.mlopatkin.andlogview.building.metadata")
+    id("name.mlopatkin.gradleplugins.buildmetadata")
     id("name.mlopatkin.gradleplugins.freemarker")
     id("name.mlopatkin.gradleplugins.jpackage")
     id("name.mlopatkin.gradleplugins.licenses")

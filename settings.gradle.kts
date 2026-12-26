@@ -15,6 +15,7 @@
  */
 
 pluginManagement {
+    includeBuild("gradle/plugins/build-metadata")
     includeBuild("gradle/plugins/freemarker")
     includeBuild("gradle/plugins/jpackage")
     includeBuild("gradle/plugins/licenses")
