@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.freemarker:freemarker:2.3.34")
+    compileOnly("org.freemarker:freemarker:2.3.35")
 }
 
 description = "Gradle wrapper for Freemarker Template engine"

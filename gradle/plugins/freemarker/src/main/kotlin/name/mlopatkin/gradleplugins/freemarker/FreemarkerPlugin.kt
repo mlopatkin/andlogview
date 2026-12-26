@@ -29,7 +29,7 @@ abstract class FreemarkerPlugin : Plugin<Project> {
         val freemarkerConfiguration = project.configurations.run {
             dependencyScope(freemarkerConfigurationName) {
                 defaultDependencies {
-                    add(project.dependencies.create("org.freemarker:freemarker:2.3.34"))
+                    add(project.dependencies.create("org.freemarker:freemarker:2.3.35"))
                 }
             }
         }
