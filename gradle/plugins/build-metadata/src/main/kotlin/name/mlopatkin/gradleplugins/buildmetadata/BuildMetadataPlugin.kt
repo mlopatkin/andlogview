@@ -46,14 +46,15 @@ class BuildMetadataPlugin : Plugin<Project> {
 
         val metadataExtension = extensions.create<BuildMetadataExtension>("buildMetadata")
 
+        val metadataGenRoot = layout.buildDirectory.dir("generated/sources/metadata/")
+
         val generateBuildMetadata = tasks.register<GenerateBuildMetadata>("generateBuildMetadata") {
             revision = metadataExtension.revision
             packageName = metadataExtension.packageName
             propertyFile = metadataFileName
             version = metadataExtension.version
             buildTimestamp = providers.of(BuildDateValueSource::class) {}
-            // Like annotationProcessor. Note java/main instead of Gradle's usual main/java.
-            into = layout.buildDirectory.dir("generated/sources/metadata/java/main")
+            into = metadataGenRoot.map { it.dir("resources") }
         }
 
         // The metadata source set has only resources, so its classes directory is never created. A non-existing
@@ -62,7 +63,7 @@ class BuildMetadataPlugin : Plugin<Project> {
         val generateMetadataPlaceholderSource =
             tasks.register<GeneratePlaceholderSource>("generateMetadataPlaceholderSource") {
                 packageName = metadataExtension.packageName
-                outputDirectory = layout.buildDirectory.dir("generated/sources/metadataPlaceholder/java/main")
+                outputDirectory = metadataGenRoot.map { it.dir("java") }
             }
 
         val metadata = extensions.getByType<SourceSetContainer>().create("metadata") {
