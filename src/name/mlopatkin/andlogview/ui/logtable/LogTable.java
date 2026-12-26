@@ -46,6 +46,10 @@ class LogTable extends DecoratingRendererTable implements LogModelFilter.Observe
             }
         };
 
+        // When records are merged between the existing ones, the model reports rows appended to the end and then an
+        // update of everything after the insertion point. The sorter ignores updates by default, but it has to re-apply
+        // the filter to the updated rows, because they now hold different records.
+        sorter.setSortsOnUpdates(true);
         sorter.setRowFilter(rowFilter);
         setRowSorter(sorter);
     }
