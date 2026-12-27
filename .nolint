@@ -13,8 +13,8 @@ base/src/jmh/resources/*
 *.svg
 *.rtf
 
-# IDEA Run Configurations (IDEA removes the trailing EOL when the configuration changes)
-config/idea/run/*.xml
+# IDEA settings and run configurations (IDEA removes the trailing EOL when the configuration changes)
+.idea/*
 
 # Gradle start scripts are provided by Gradle, we don't care much about what they contain
 gradlew

@@ -83,11 +83,10 @@ You can use [IDEA Community Edition][idea]. Modern versions work out of the box.
 Project..." in the startup wizard. The project tries to use the most recent version of Gradle, so it is preferred to
 use the latest available IDEA version.
 
-There are project-specific codestyle settings that can be imported. Open "File > Settings > Editor > Code Style". Select
-"Project" for "Scheme", then click on Gear icon, select "Import scheme...". Select
-`config/idea/idea-codestyle-for-import.xml` in the project directory. Mark "Current scheme" checkbox. The settings will
-be imported for this project only. You can also import copyright profiles from `config/idea/copyright` or just copy this
-directory into `.idea` (but not when IDEA is running).
+The project-specific settings (code style, copyright profiles, inspections, run configurations, etc.) are stored in the
+`.idea` directory. IDEA picks them up automatically, there is no need to import anything. Changes you make to these
+settings in IDEA modify the files under version control, so only commit them if you want to change the settings for
+everyone. The rest of the `.idea` directory is ignored by Git.
 
 ### Eclipse
 Editing the project in Eclipse IDE is no longer supported. Contributions are welcomed. I had no success in setting up

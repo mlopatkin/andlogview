@@ -15,3 +15,12 @@ logview.properties
 !test_resources/*.log
 !.gitignore
 !.project-scaffold
+
+# Shared IDEA settings, everything else in .idea is local
+!/.idea/
+/.idea/*
+!/.idea/codeStyles/
+!/.idea/copyright/
+!/.idea/encodings.xml
+!/.idea/inspectionProfiles/
+!/.idea/runConfigurations/
